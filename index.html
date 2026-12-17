@@ -65,7 +65,7 @@ button:disabled{background:#45516a;color:#c3ccdc}
 <div class="card">
 <h3>Wallet Connection</h3>
 <p class="info">Connect your BNB Smart Chain wallet.</p>
-<button disabled>Wallet Integration Coming Soon</button>
+<button id="connectWallet">Connect Wallet</button>
 </div>
 
 <div class="card">
@@ -99,5 +99,23 @@ Built on BNB Smart Chain
 </div>
 
 </div>
+ <script>
+document.getElementById("connectWallet").addEventListener("click", async () => {
+  const wallet = window.ethereum;
+  if (!wallet) {
+    alert("Open this site in your wallet's browser.");
+    return;
+  }
+  try {
+    const accounts = await wallet.request({ method: "eth_requestAccounts" });
+    if (accounts[0]) {
+      document.getElementById("connectWallet").textContent =
+        accounts[0].slice(0, 6) + "..." + accounts[0].slice(-4);
+    }
+  } catch (error) {
+    alert("Wallet connection cancelled or failed.");
+  }
+});
+ </script>
 </body>
 </html>
