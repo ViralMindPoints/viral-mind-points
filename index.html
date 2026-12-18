@@ -7,115 +7,281 @@
 <title>Viral Mind Points</title>
 <style>
 *{box-sizing:border-box}
-body{
- margin:0;background:#0b1020;color:white;
- font-family:Arial,sans-serif;padding:18px
-}
+body{margin:0;background:#080d1b;color:white;font-family:Arial,sans-serif;padding:18px}
 .container{max-width:480px;margin:auto}
-header{display:flex;justify-content:space-between;align-items:center}
-h2{color:#62a8ff}
-.card{
- background:#171f35;border:1px solid #293653;
- border-radius:16px;padding:20px;margin-top:18px
-}
-.balance{text-align:center;padding:28px}
-.balance h1{font-size:38px;color:#48dfa0;margin:12px}
-button{
- width:100%;padding:15px;border:0;border-radius:10px;
- background:#2878e8;color:white;font-size:16px;
- font-weight:bold;margin-top:12px
-}
-button:disabled{background:#45516a;color:#c3ccdc}
-.info{color:#aab7ce;font-size:13px;line-height:1.7}
-.row{display:flex;justify-content:space-between;margin:14px 0}
-.footer{text-align:center;color:#8290a8;margin:28px 0;font-size:12px}
+header{display:flex;justify-content:space-between;align-items:center;padding:12px 0}
+.logo{font-size:23px;font-weight:bold;color:#53d9ff}
+.card{background:#151f35;border:1px solid #293956;border-radius:16px;padding:20px;margin:15px 0}
+h2{color:#62caff}
+input{width:100%;padding:14px;margin:7px 0;background:#0b1428;border:1px solid #344665;border-radius:9px;color:white;font-size:15px}
+button{width:100%;padding:14px;border:0;border-radius:9px;background:#2878e8;color:white;font-size:15px;font-weight:bold;margin-top:10px}
+.google{background:#fff;color:#222}
+.green{background:#087f58}
+.red{background:#a52e42}
+.balance{text-align:center;padding:25px}
+.balance h1{font-size:42px;color:#48dfa0;margin:12px}
+.small{color:#9aabc4;font-size:13px;line-height:1.6}
+.hidden{display:none}
+#status{color:#ffce65;font-size:13px;margin-top:10px}
 </style>
 </head>
 <body>
 <div class="container">
 
 <header>
-<h2>VIRAL MIND</h2>
-<span>BNB Chain</span>
+<div class="logo">⚡ VIRAL MIND</div>
+<div>POINTS</div>
 </header>
 
-<p class="info">DAILY REWARDS PLATFORM</p>
+<div id="authSection" class="card">
+<h2>Welcome to Viral Mind Points</h2>
+<p class="small">Create your account or login to continue.</p>
+
+<input id="name" placeholder="Full Name">
+<input id="email" type="email" placeholder="Email Address">
+<input id="password" type="password" placeholder="Password (minimum 6 characters)">
+
+<button onclick="signup()">Create Account</button>
+<button class="green" onclick="login()">Login</button>
+<button class="google" onclick="googleLogin()">🌐 Continue with Google</button>
+<div id="status"></div>
+</div>
+
+<div id="dashboard" class="hidden">
+
+<div class="card">
+<h2>My Dashboard</h2>
+<p>Welcome, <b id="userName">User</b></p>
+<p class="small" id="userEmail"></p>
+</div>
 
 <div class="card balance">
-<p class="info">YOUR TOTAL POINTS</p>
-<h1 id="points">0 VMP</h1>
-<p class="info">Your Daily Rewards Dashboard</p>
+<p>YOUR TOTAL POINTS</p>
+<h1 id="points">0</h1>
+<p class="small">Viral Mind Points</p>
 </div>
 
 <div class="card">
-<div class="row">
-<span>Daily Reward</span>
-<strong>100 Points</strong>
-</div>
-<div class="row">
-<span>Check-in Fee</span>
-<strong>0.00008 BNB</strong>
-</div>
-<div class="row">
-<span>Minimum Balance</span>
-<strong>0.1 USDT Value in BNB</strong>
-</div>
+<h2>My Profile</h2>
+<input id="profileName" placeholder="Your Name">
+<button onclick="updateProfile()">Update Profile</button>
 </div>
 
 <div class="card">
-<h3>Wallet Connection</h3>
-<p class="info">Connect your BNB Smart Chain wallet.</p>
-<button id="connectWallet">Connect Wallet</button>
+<h2>My Referral ID</h2>
+<p id="referral">Loading...</p>
+<p class="small">Share your referral ID with friends.</p>
+<button onclick="copyReferral()">Copy Referral ID</button>
 </div>
 
 <div class="card">
-<h3>Daily Check-in</h3>
-<p class="info">Earn 100 VMP points every eligible day.</p>
-<button disabled>Check-in Coming Soon</button>
+<h2>BNB Wallet</h2>
+<p class="small" id="walletAddress">Wallet not connected</p>
+<button class="green" onclick="connectWallet()">Connect BNB Wallet</button>
 </div>
 
 <div class="card">
-<h3>My Account</h3>
-<div class="row">
-<span>Total Points</span><strong>0</strong>
-</div>
-<div class="row">
-<span>Check-in Streak</span><strong>0 Days</strong>
-</div>
-<div class="row">
-<span>Referral Rewards</span><strong>0</strong>
-</div>
-</div>
-
-<div class="card">
-<h3>Referral Program</h3>
-<p class="info">Invite friends and grow the Viral Mind community.</p>
-<button disabled>Coming Soon</button>
-</div>
-
-<div class="footer">
-Viral Mind Points © 2026<br>
-Built on BNB Smart Chain
+<h2>Account</h2>
+<button class="red" onclick="logout()">Logout</button>
 </div>
 
 </div>
- <script>
-document.getElementById("connectWallet").addEventListener("click", async () => {
-  const wallet = window.ethereum;
-  if (!wallet) {
-    alert("Open this site in your wallet's browser.");
-    return;
-  }
-  try {
-    const accounts = await wallet.request({ method: "eth_requestAccounts" });
-    if (accounts[0]) {
-      document.getElementById("connectWallet").textContent =
-        accounts[0].slice(0, 6) + "..." + accounts[0].slice(-4);
-    }
-  } catch (error) {
-    alert("Wallet connection cancelled or failed.");
-  }
+
+<p class="small" style="text-align:center">
+Viral Mind Points © 2026 | Powered by Firebase
+</p>
+</div>
+
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
+
+<script>
+const firebaseConfig = {
+  apiKey: "AIzaSyD332Vg1GeH96PVwjDoff63pBkCnfTMxg0",
+  authDomain: "viral-mind-points.firebaseapp.com",
+  projectId: "viral-mind-points",
+  storageBucket: "viral-mind-points.firebasestorage.app",
+  messagingSenderId: "7880033189",
+  appId: "1:7880033189:web:389714a21f06d119999e4c"
+};
+
+firebase.initializeApp(firebaseConfig);
+
+const auth = firebase.auth();
+const db = firebase.firestore();
+
+let currentUser = null;
+let pointsListener = null;
+
+function message(text){
+ document.getElementById("status").textContent=text;
+}
+
+function showDashboard(user){
+ currentUser=user;
+ document.getElementById("authSection").classList.add("hidden");
+ document.getElementById("dashboard").classList.remove("hidden");
+ document.getElementById("userName").textContent=user.displayName || "User";
+ document.getElementById("userEmail").textContent=user.email || "";
+ document.getElementById("profileName").value=user.displayName || "";
+ document.getElementById("referral").textContent=user.uid.slice(0,10).toUpperCase();
+
+ if(pointsListener) pointsListener();
+
+ pointsListener=db.collection("users").doc(user.uid)
+ .collection("points").onSnapshot(snapshot=>{
+   let total=0;
+   snapshot.forEach(doc=>{
+     const data=doc.data();
+     if(typeof data.amount==="number") total+=data.amount;
+   });
+   document.getElementById("points").textContent=total;
+ },error=>{
+   console.error(error);
+ });
+}
+
+async function createUserProfile(user,name){
+ const ref=db.collection("users").doc(user.uid);
+ const doc=await ref.get();
+
+ if(!doc.exists){
+   await ref.set({
+     displayName:name || user.displayName || "User",
+     email:user.email || "",
+     photoURL:user.photoURL || "",
+     createdAt:firebase.firestore.FieldValue.serverTimestamp(),
+     updatedAt:firebase.firestore.FieldValue.serverTimestamp()
+   });
+ }
+}
+
+async function signup(){
+ const name=document.getElementById("name").value.trim();
+ const email=document.getElementById("email").value.trim();
+ const password=document.getElementById("password").value;
+
+ if(!name || !email || password.length<6){
+   message("Enter your name, valid email and password (6+ characters).");
+   return;
+ }
+
+ try{
+   const result=await auth.createUserWithEmailAndPassword(email,password);
+   await createUserProfile(result.user,name);
+   await result.user.updateProfile({displayName:name});
+   showDashboard(result.user);
+ }catch(error){
+   message(error.message);
+ }
+}
+
+async function login(){
+ const email=document.getElementById("email").value.trim();
+ const password=document.getElementById("password").value;
+
+ try{
+   const result=await auth.signInWithEmailAndPassword(email,password);
+   await createUserProfile(result.user);
+   showDashboard(result.user);
+ }catch(error){
+   message(error.message);
+ }
+}
+
+async function googleLogin(){
+ try{
+   const provider=new firebase.auth.GoogleAuthProvider();
+   await auth.signInWithRedirect(provider);
+ }catch(error){
+   message(error.message);
+ }
+}
+
+auth.getRedirectResult().catch(error=>{
+ message(error.message);
 });
- </script>
+
+async function updateProfile(){
+ if(!currentUser)return;
+
+ const name=document.getElementById("profileName").value.trim();
+ if(!name)return alert("Enter your name");
+
+ try{
+   await db.collection("users").doc(currentUser.uid).update({
+     displayName:name,
+     updatedAt:firebase.firestore.FieldValue.serverTimestamp()
+   });
+   await currentUser.updateProfile({displayName:name});
+   document.getElementById("userName").textContent=name;
+   alert("Profile updated successfully!");
+ }catch(error){
+   alert(error.message);
+ }
+}
+
+function copyReferral(){
+ const code=currentUser.uid.slice(0,10).toUpperCase();
+ navigator.clipboard.writeText(code)
+ .then(()=>alert("Referral ID copied!"))
+ .catch(()=>alert("Copy not supported. Your ID: "+code));
+}
+
+async function connectWallet(){
+ if(!window.ethereum){
+   alert("Please install MetaMask or use a BNB-compatible wallet browser.");
+   return;
+ }
+
+ try{
+   const accounts=await window.ethereum.request({
+     method:"eth_requestAccounts"
+   });
+
+   if(!accounts.length)return;
+
+   const chain=await window.ethereum.request({
+     method:"eth_chainId"
+   });
+
+   if(chain!=="0x38"){
+     await window.ethereum.request({
+       method:"wallet_switchEthereumChain",
+       params:[{chainId:"0x38"}]
+     });
+   }
+
+   document.getElementById("walletAddress").textContent=
+   accounts[0].slice(0,8)+"..."+accounts[0].slice(-6);
+
+ }catch(error){
+   alert(error.message);
+ }
+}
+
+async function logout(){
+ if(pointsListener)pointsListener();
+ pointsListener=null;
+ await auth.signOut();
+}
+
+auth.onAuthStateChanged(async user=>{
+ if(user){
+   try{
+     await createUserProfile(user);
+     showDashboard(user);
+   }catch(error){
+     message("Profile error: "+error.message);
+   }
+ }else{
+   currentUser=null;
+   document.getElementById("dashboard").classList.add("hidden");
+   document.getElementById("authSection").classList.remove("hidden");
+   document.getElementById("points").textContent="0";
+ }
+});
+</script>
 </body>
 </html>
